@@ -10,7 +10,7 @@
             多人开发时如果充当中央仓库的Git仓库挂了，可以随时创建一个新的中央仓库然后同步就立刻恢复了中央库。
 
 # Git命令
-## Git配置
+### Git配置
 
 $ git config --global user.name "Your Name"
 $ git config --global user.email "email@example.com"
@@ -21,7 +21,7 @@ git config命令的--global参数，表明这台机器上的所有Git仓库都�
 
 $ git init
 
-## 添加文件到Git仓库
+### 添加文件到Git仓库
 
 包括两步：
 
@@ -33,7 +33,7 @@ git add可以反复多次使用，添加多个文件，git commit可以一次提
 
 $ git status
 
-## 查看修改内容
+### 查看修改内容
 
 $ git diff
 
@@ -45,19 +45,19 @@ $ git diff HEAD -- <file>
     git diff --cached 可以查看暂存区(stage)和分支(master)的区别
     git diff HEAD -- <file> 可以查看工作区和版本库里面最新版本的区别
 
-## 查看提交日志
+### 查看提交日志
 
 $ git log
 
-## 简化日志输出信息
+### 简化日志输出信息
 
 $ git log --pretty=oneline
 
-## 查看命令历史
+### 查看命令历史
 
 $ git reflog
 
-## 版本回退
+### 版本回退
 
 $ git reset --hard HEAD^
 
@@ -71,7 +71,7 @@ commit_id是版本号，是一个用SHA1计算出的序列
 
 工作区：在电脑里能看到的目录； 版本库：在工作区有一个隐藏目录.git，是Git的版本库。 Git的版本库中存了很多东西，其中最重要的就是称为stage（或者称为index）的暂存区，还有Git自动创建的master，以及指向master的指针HEAD。
 
-# 理解
+### 理解
 
 进一步解释一些命令：
 
@@ -99,7 +99,7 @@ $ git reset HEAD <file>
 
 $ git checkout -- <file>
 
-# 小结：
+## 小结：
 
     当你改乱了工作区某个文件的内容，想直接丢弃工作区的修改时，用命令git checkout -- <file>。
 
@@ -107,7 +107,7 @@ $ git checkout -- <file>
 
     已经提交了不合适的修改到版本库时，想要撤销本次提交，进行版本回退，前提是没有推送到远程库。
 
-删除文件
+## 删除文件
 
 $ git rm <file>
 
