@@ -1,5 +1,5 @@
- Git笔记
-Git介绍
+                                                     Git笔记
+ # Git介绍
 
     Git是分布式版本控制系统
     集中式VS分布式，SVN VS Git
@@ -9,8 +9,8 @@ Git介绍
             自己可以在脱机环境查看开发的版本历史。
             多人开发时如果充当中央仓库的Git仓库挂了，可以随时创建一个新的中央仓库然后同步就立刻恢复了中央库。
 
-Git命令
-Git配置
+# Git命令
+## Git配置
 
 $ git config --global user.name "Your Name"
 $ git config --global user.email "email@example.com"
@@ -21,7 +21,7 @@ git config命令的--global参数，表明这台机器上的所有Git仓库都�
 
 $ git init
 
-添加文件到Git仓库
+## 添加文件到Git仓库
 
 包括两步：
 
@@ -33,7 +33,7 @@ git add可以反复多次使用，添加多个文件，git commit可以一次提
 
 $ git status
 
-查看修改内容
+## 查看修改内容
 
 $ git diff
 
@@ -45,19 +45,19 @@ $ git diff HEAD -- <file>
     git diff --cached 可以查看暂存区(stage)和分支(master)的区别
     git diff HEAD -- <file> 可以查看工作区和版本库里面最新版本的区别
 
-查看提交日志
+## 查看提交日志
 
 $ git log
 
-简化日志输出信息
+## 简化日志输出信息
 
 $ git log --pretty=oneline
 
-查看命令历史
+## 查看命令历史
 
 $ git reflog
 
-版本回退
+## 版本回退
 
 $ git reset --hard HEAD^
 
@@ -71,7 +71,7 @@ commit_id是版本号，是一个用SHA1计算出的序列
 
 工作区：在电脑里能看到的目录； 版本库：在工作区有一个隐藏目录.git，是Git的版本库。 Git的版本库中存了很多东西，其中最重要的就是称为stage（或者称为index）的暂存区，还有Git自动创建的master，以及指向master的指针HEAD。
 
-理解
+# 理解
 
 进一步解释一些命令：
 
@@ -99,7 +99,7 @@ $ git reset HEAD <file>
 
 $ git checkout -- <file>
 
-小结：
+# 小结：
 
     当你改乱了工作区某个文件的内容，想直接丢弃工作区的修改时，用命令git checkout -- <file>。
 
@@ -124,16 +124,17 @@ $ git reset head text.txt
 $ git checkout -- text.txt
 
 Q：如果真的想从版本库里面删除文件怎么做？ A：执行git commit -m "delete text.txt"，提交后最新的版本库将不包含这个文件
-远程仓库
-创建SSH Key
+
+# 远程仓库
+## 创建SSH Key
 
 $ ssh-keygen -t rsa -C "youremail@example.com"
 
-关联远程仓库
+## 关联远程仓库
 
 $ git remote add origin https://github.com/username/repositoryname.git
 
-推送到远程仓库
+## 推送到远程仓库
 
 $ git push -u origin master
 
@@ -142,12 +143,12 @@ $ git push -u origin master
 
 $ git clone https://github.com/usern/repositoryname.git
 
-分支
-创建分支
+# 分支
+## 创建分支
 
 $ git branch <branchname>
 
-查看分支
+## 查看分支
 
 $ git branch
 
@@ -156,19 +157,19 @@ git branch命令会列出所有分支，当前分支前面会标一个*号。
 
 $ git checkout <branchname>
 
-创建+切换分支
+## 创建+切换分支
 
 $ git checkout -b <branchname>
 
-合并某分支到当前分支
+## 合并某分支到当前分支
 
 $ git merge <branchname>
 
-删除分支
+## 删除分支
 
 $ git branch -d <branchname>
 
-查看分支合并图
+## 查看分支合并图
 
 $ git log --graph
 
@@ -182,11 +183,11 @@ $ git merge --no-ff -m "description" <branchname>
 
 $ git stash
 
-查看工作现场
+## 查看工作现场
 
 $ git stash list
 
-恢复工作现场
+## 恢复工作现场
 
 $ git stash pop
 
@@ -194,7 +195,7 @@ $ git stash pop
 
 $ git branch -D <branchname>
 
-查看远程库信息
+## 查看远程库信息
 
 $ git remote -v
 
@@ -207,7 +208,7 @@ $ git checkout -b branch-name origin/branch-name，
 
 $ git branch --set-upstream branch-name origin/branch-name；
 
-从本地推送分支
+## 从本地推送分支
 
 $ git push origin branch-name
 
@@ -217,41 +218,42 @@ $ git push origin branch-name
 $ git pull
 
 如果有冲突，要先处理冲突。
-标签
+
+# 标签
 
 tag就是一个让人容易记住的有意义的名字，它跟某个commit绑在一起。
-新建一个标签
+## 新建一个标签
 
 $ git tag <tagname>
 
 命令git tag <tagname>用于新建一个标签，默认为HEAD，也可以指定一个commit id。
-指定标签信息
+## 指定标签信息
 
 $ git tag -a <tagname> -m <description> <branchname> or commit_id
 
 git tag -a <tagname> -m "blablabla..."可以指定标签信息。
-PGP签名标签
+## PGP签名标签
 
 $ git tag -s <tagname> -m <description> <branchname> or commit_id
 
 git tag -s <tagname> -m "blablabla..."可以用PGP签名标签。
-查看所有标签
+## 查看所有标签
 
 $ git tag
 
-推送一个本地标签
+## 推送一个本地标签
 
 $ git push origin <tagname>
 
-推送全部未推送过的本地标签
+## 推送全部未推送过的本地标签
 
 $ git push origin --tags
 
-删除一个本地标签
+## 删除一个本地标签
 
 $ git tag -d <tagname>
 
-删除一个远程标签
+## 删除一个远程标签
 
 $ git push origin :refs/tags/<tagname>
       
